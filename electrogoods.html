@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электротовары | Spark Lux</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1><i class="fas fa-bolt"></i> SPARK LUX</h1>
+                </a>
+                <p class="logo-subtitle">professional tools</p>
+            </div>
+            <div class="header-contacts">
+                <p><i class="fas fa-phone"></i> +7 771 455 58 33</p>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <a href="catalog.html" class="nav-link"><i class="fas fa-th-list"></i> Каталог</a>
+            
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span></span>
+    </div>
+
+    <section class="category-header">
+        <div class="category-title">
+            <h1><i class="fas fa-plug"></i> Электротовары</h1>
+            <p>Розетки, выключатели, кабели, светильники и электроустановочные изделия</p>
+        </div>
+        <div class="category-image">
+            <img src="" alt="">
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Подкатегории</h2>
+        <div class="subcategories">
+            <a href="#" class="subcategory" data-filter="sockets">
+                <i class="fas fa-plug"></i>
+                <span>Розетки и выключатели</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="cables">
+                <i class="fas fa-bolt"></i>
+                <span>Кабели и провода</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="lighting">
+                <i class="fas fa-lightbulb"></i>
+                <span>Светильники и лампы</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="automation">
+                <i class="fas fa-cogs"></i>
+                <span>Автоматика и УЗО</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="boxes">
+                <i class="fas fa-box"></i>
+                <span>Монтажные коробки</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="tools">
+                <i class="fas fa-tools"></i>
+                <span>Инструмент электрика</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="products-header">
+            <h2 class="section-title">Товары</h2>
+            <div class="sorting">
+                <select id="sort-by" class="sort-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-asc">По возрастанию цены</option>
+                    <option value="price-desc">По убыванию цены</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="electrogoods-products">
+            <!-- Товары будут загружены через JavaScript -->
+        </div>
+        
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-bolt"></i> SPARK LUX</h3>
+                <p>Профессиональные инструменты для мастеров и строителей с 2005 года</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Инструментальная, 15</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Spark Lux. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

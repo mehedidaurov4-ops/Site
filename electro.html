@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электроинструмент | Spark Lux</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1><i class="fas fa-bolt"></i> SPARK LUX</h1>
+                </a>
+                <p class="logo-subtitle">professional tools</p>
+            </div>
+            <div class="header-contacts">
+                <p><i class="fas fa-phone"></i> +7 771 455 58 33</p>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <a href="catalog.html" class="nav-link"><i class="fas fa-th-list"></i> Каталог</a>
+          
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Электроинструмент</span>
+    </div>
+
+    <section class="category-header">
+        <div class="category-title">
+            <h1><i class="fas fa-bolt"></i> Электроинструмент</h1>
+            <p>Профессиональный и бытовой электроинструмент от ведущих брендов</p>
+        </div>
+        <div class="">
+            <img src="" alt="Электроинструмент">
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Подкатегории</h2>
+        <div class="subcategories">
+            <a href="#" class="subcategory" data-filter="drill">
+                <i class="fas fa-screwdriver"></i>
+                <span>Дрели и шуруповерты</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="grinder">
+                <i class="fas fa-cut"></i>
+                <span>Болгарки и шлифмашины</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="hammer">
+                <i class="fas fa-hammer"></i>
+                <span>Перфораторы</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="saw">
+                <i class="fas fa-cut"></i>
+                <span>Пилы и лобзики</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="battery">
+                <i class="fas fa-battery-full"></i>
+                <span>Аккумуляторный инструмент</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="stationary">
+                <i class="fas fa-industry"></i>
+                <span>Стационарный инструмент</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="products-header">
+            <h2 class="section-title">Товары</h2>
+            <div class="sorting">
+                <select id="sort-by" class="sort-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-asc">По возрастанию цены</option>
+                    <option value="price-desc">По убыванию цены</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="electro-products">
+            <!-- Товары будут загружены через JavaScript -->
+        </div>
+        
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <h2 class="section-title">Выбор электроинструмента</h2>
+        <div class="info-cards">
+            <div class="info-card">
+                <h3><i class="fas fa-bolt"></i> Мощность</h3>
+                <p>Выбирайте инструмент с достаточной мощностью для ваших задач. Профессиональные модели имеют мощность от 500 Вт.</p>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-battery"></i> Аккумуляторы</h3>
+                <p>Для мобильности выбирайте аккумуляторные модели. Обращайте внимание на напряжение и емкость батареи.</p>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-shield-alt"></i> Безопасность</h3>
+                <p>Все наши инструменты имеют защиту от перегрузки и систему блокировки от случайного включения.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-bolt"></i> SPARK LUX</h3>
+                <p>Профессиональные инструменты для мастеров и строителей с 2005 года</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Инструментальная, 15</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Spark Lux. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

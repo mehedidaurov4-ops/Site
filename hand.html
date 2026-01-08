@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ручной инструмент | Spark Lux</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1><i class="fas fa-bolt"></i> SPARK LUX</h1>
+                </a>
+                <p class="logo-subtitle">professional tools</p>
+            </div>
+            <div class="header-contacts">
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+            </div>
+        </div>
+        
+        <!-- Навигация -->
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <a href="catalog.html" class="nav-link"><i class="fas fa-th-list"></i> Каталог</a>
+            <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a>
+            <a href="favorites.html" class="nav-link"><i class="fas fa-heart"></i> Избранное <span class="fav-count">0</span></a>
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a>
+        </nav>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Ручной инструмент</span>
+    </div>
+
+    <!-- Заголовок категории -->
+    <section class="category-header">
+        <div class="category-title">
+            <h1><i class="fas fa-tools"></i> Ручной инструмент</h1>
+            <p>Более 1000 наименований профессионального ручного инструмента</p>
+        </div>
+        <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ручной инструмент">
+        </div>
+    </section>
+
+    <!-- Подкатегории -->
+    <section class="section">
+        <h2 class="section-title">Подкатегории</h2>
+        <div class="subcategories">
+            <a href="#" class="subcategory" data-filter="hammer">
+                <i class="fas fa-hammer"></i>
+                <span>Молотки</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="screwdriver">
+                <i class="fas fa-screwdriver"></i>
+                <span>Отвертки</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="wrench">
+                <i class="fas fa-wrench"></i>
+                <span>Ключи</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="pliers">
+                <i class="fas fa-pliers"></i>
+                <span>Пассатижи</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="measuring">
+                <i class="fas fa-ruler"></i>
+                <span>Измерительные</span>
+            </a>
+            <a href="#" class="subcategory" data-filter="cutting">
+                <i class="fas fa-cut"></i>
+                <span>Режущие</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Товары категории -->
+    <section class="section">
+        <div class="products-header">
+            <h2 class="section-title">Товары</h2>
+            <div class="sorting">
+                <select id="sort-by" class="sort-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-asc">По возрастанию цены</option>
+                    <option value="price-desc">По убыванию цены</option>
+                    <option value="name">По названию</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="hand-products">
+            <!-- Товары будут загружены через JavaScript -->
+        </div>
+        
+        <!-- Пагинация -->
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section bg-light">
+        <h2 class="section-title">Преимущества ручного инструмента</h2>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-battery"></i>
+                <h3>Не требует питания</h3>
+                <p>Работает без электричества и аккумуляторов</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-weight"></i>
+                <h3>Надежность</h3>
+                <p>Простая конструкция обеспечивает долгий срок службы</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Доступная цена</h3>
+                <p>Отличное соотношение цены и качества</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-toolbox"></i>
+                <h3>Универсальность</h3>
+                <p>Подходит для большинства бытовых задач</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-bolt"></i> SPARK LUX</h3>
+                <p>Профессиональные инструменты для мастеров и строителей с 2005 года</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Инструментальная, 15</p>
+                <p><i class="fas fa-phone"></i> +7 771 455 58 33</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Spark Lux. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

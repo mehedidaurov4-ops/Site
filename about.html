@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров | Spark Lux</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для модального окна */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .contact-item i {
+            margin-right: 10px;
+            color: #0066cc;
+            width: 20px;
+        }
+    </style>
+</head>
+<body class="catalog-page">
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1><i class="fas fa-bolt"></i> SPARK LUX</h1>
+                </a>
+                <p class="logo-subtitle">professional tools</p>
+            </div>
+            <div class="header-contacts">
+                <p><i class="fas fa-phone"></i> +7 771 455 58 33</p>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <a href="catalog.html" class="nav-link active"><i class="fas fa-th-list"></i> Каталог</a>
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a> / <span>Каталог</span>
+    </div>
+
+    <section class="section">
+        <h1 class="page-title">Каталог инструментов</h1>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="category-filter">Категория:</label>
+                <select id="category-filter" class="filter-select">
+                    <option value="all">Все категории</option>
+                    <option value="hand">Ручной инструмент</option>
+                    <option value="electro">Электроинструмент</option>
+                    <option value="build">Строительные принадлежности</option>
+                    <option value="electrogoods">Электротовары</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="price-filter">Цена:</label>
+                <select id="price-filter" class="filter-select">
+                    <option value="all">Все цены</option>
+                    <option value="low">До 1000 руб</option>
+                    <option value="medium">1000-5000 руб</option>
+                    <option value="high">От 5000 руб</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" id="reset-filters">Сбросить фильтры</button>
+        </div>
+        
+        <div class="products-grid" id="catalog-products">
+            <!-- Товар 1 -->
+            <div class="product-card" data-id="101" data-category="electro" data-price="1599">
+                <div class="product-image">
+                    <img src="img/sp.jpeg" alt="шурпавёрт">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электроинструмент</div>
+                    <h3 class="product-title">шрпавёрт</h3>
+                    <p class="product-description">Профессиональная дрель с литий-ионным аккумулятором, 2 скорости, ударный механизм</p>
+                    <div class="product-price">1 599 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="101">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="101">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 2 -->
+            <div class="product-card" data-id="102" data-category="hand" data-price="8750">
+                <div class="product-image">
+                    <img src="img/drel.jpeg">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Ручной инструмент</div>
+                    <h3 class="product-title">Набор инструментов 150 предметов</h3>
+                    <p class="product-description">Полный набор для дома и авто: ключи, отвертки, пассатижи, биты в кейсе</p>
+                    <div class="product-price">8 750 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="102">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="102">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 3 -->
+            <div class="product-card" data-id="103" data-category="electro" data-price="9990">
+                <div class="product-image">
+                    <img src="img/de.jpeg" alt="Шуруповерт">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электроинструмент</div>
+                    <h3 class="product-title">Шуруповерт Makita DF457DWE</h3>
+                    <p class="product-description">Беспроводной шуруповерт 18В, крутящий момент 50 Нм, 2 аккумулятора</p>
+                    <div class="product-price">9 990 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="103">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="103">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 4 -->
+            <div class="product-card" data-id="104" data-category="build" data-price="3850">
+                <div class="product-image">
+                    <img src="img/mma.jpeg" alt="Краска">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Строительные принадлежности</div>
+                    <h3 class="product-title">шрпаверт 28v</h3>
+                    <p class="product-description">шурпаверт</p>
+                    <div class="product-price">3 850 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="104">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="104">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 5 -->
+            <div class="product-card" data-id="105" data-category="electro" data-price="7290">
+                <div class="product-image">
+                    <img src="img/bal.jpeg" alt="Болгарка">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электроинструмент</div>
+                    <h3 class="product-title">Болгарка DeWalt DWE4207</h3>
+                    <p class="product-description">Углошлифовальная машина 125мм, 1100Вт, защита от перегрузки</p>
+                    <div class="product-price">7 290 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="105">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="105">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 6 -->
+            <div class="product-card" data-id="106" data-category="hand" data-price="1250">
+                <div class="product-image">
+                    <img src="img/mal.jpeg" alt="Молоток">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Ручной инструмент</div>
+                    <h3 class="product-title">Молоток Stanley FatMax 500г</h3>
+                    <p class="product-description">Профессиональный молоток с фиберглассовой рукояткой, вес 500г</p>
+                    <div class="product-price">1 250 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="106">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="106">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 7 -->
+            <div class="product-card" data-id="107" data-category="electrogoods" data-price="1890">
+                <div class="product-image">
+                    <img src="img/bag.jpeg" alt="Светильник">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электротовары</div>
+                    <h3 class="product-title">балгарка</h3>
+                    <p class="product-description">размер 1560х2000 мадель. G528</p>
+                    <div class="product-price">1 890 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="107">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="107">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 8 -->
+            <div class="product-card" data-id="108" data-category="electro" data-price="14500">
+                <div class="product-image">
+                    <img src="img/per.jpeg" alt="Перфоратор">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электроинструмент</div>
+                    <h3 class="product-title">Перфоратор HR2470</h3>
+                    <p class="product-description">Перфоратор SDS-plus, 780Вт, 3 режима работы, кейс в комплекте</p>
+                    <div class="product-price">14 500 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="108">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="108">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 9 -->
+            <div class="product-card" data-id="109" data-category="hand" data-price="2150">
+                <div class="product-image">
+                    <img src="img/n.jpeg" alt="">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Ручной инструмент</div>
+                    <h3 class="product-title">нож модель H263</h3>
+                    <p class="product-description">Набор из 9 ключей, хром-ванадиевая сталь, чехол для хранения</p>
+                    <div class="product-price">2 150 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="109">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="109">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Товар 10 -->
+            <div class="product-card" data-id="110" data-category="electrogoods" data-price="450">
+                <div class="product-image">
+                    <img src="img/kl.jpeg" alt="Розетка">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Электротовары</div>
+                    <h3 class="product-title">Розетка Schneider Electric Sedna</h3>
+                    <p class="product-description">Двойная розетка с заземлением, белая, для скрытого монтажа</p>
+                    <div class="product-price">450 ₽</div>
+                    <div class="product-actions">
+                        <button class="action-btn buy-btn" data-id="110">
+                            <i class="fas fa-shopping-bag"></i> Купить
+                        </button>
+                        <button class="action-btn fav-btn" data-id="110">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span>...</span>
+            <button class="page-btn">10</button>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-box"></i>
+                <h3>Более 5000 товаров</h3>
+                <p>Широкий ассортимент профессионального инструмента</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Быстрая доставка</h3>
+                <p>Доставляем заказы в течение 1-3 дней</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-medal"></i>
+                <h3>Оригинальное качество</h3>
+                <p>Работаем только с проверенными производителями</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для связи -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Как с нами связаться?</h2>
+            <p>Для покупки товара или получения дополнительной информации свяжитесь с нами:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Телефон:</strong><br>
+                        +7 771 455 58 33
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong><br>
+                        info@sparklux.ru
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Адрес:</strong><br>
+                        г. Москва, ул. Инструментальная, 15
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Режим работы:</strong><br>
+                        Пн-Пт: 9:00-18:00<br>
+                        Сб: 10:00-16:00<br>
+                        Вс: выходной
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-style: italic;">
+                Наш менеджер свяжется с вами в ближайшее время для оформления заказа.
+            </p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-bolt"></i> SPARK LUX</h3>
+                <p>Профессиональные инструменты для мастеров и строителей с 2005 года</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Инструментальная, 15</p>
+                <p><i class="fas fa-phone"></i> +7 771 455 58 33</p>
+            </div>
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <a href="#">Доставка и оплата</a>
+                <a href="#">Гарантия и возврат</a>
+                <a href="about.html">О компании</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Spark Lux. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Дополнительный скрипт для работы модального окна
+        document.addEventListener('DOMContentLoaded', function() {
+            // Находим все кнопки "Купить"
+            const buyButtons = document.querySelectorAll('.buy-btn');
+            const modal = document.getElementById('contactModal');
+            const closeButton = document.querySelector('.modal-close');
+            
+            // Функция для открытия модального окна
+            function openModal() {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Блокируем прокрутку фона
+            }
+            
+            // Функция для закрытия модального окна
+            function closeModal() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Восстанавливаем прокрутку
+            }
+            
+            // Добавляем обработчик на все кнопки "Купить"
+            buyButtons.forEach(button => {
+                button.addEventListener('click', openModal);
+            });
+            
+            // Закрытие по крестику
+            closeButton.addEventListener('click', closeModal);
+            
+            // Закрытие при клике вне окна
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Закрытие по клавише ESC
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'flex') {
+                    closeModal();
+                }
+            });
+        });
+        
+        // Фильтрация товаров
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryFilter = document.getElementById('category-filter');
+            const priceFilter = document.getElementById('price-filter');
+            const resetFiltersBtn = document.getElementById('reset-filters');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            function applyFilters() {
+                const selectedCategory = categoryFilter.value;
+                const selectedPrice = priceFilter.value;
+                
+                productCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const price = parseInt(card.getAttribute('data-price'));
+                    
+                    let categoryMatch = selectedCategory === 'all' || category === selectedCategory;
+                    
+                    let priceMatch = false;
+                    switch(selectedPrice) {
+                        case 'all':
+                            priceMatch = true;
+                            break;
+                        case 'low':
+                            priceMatch = price < 1000;
+                            break;
+                        case 'medium':
+                            priceMatch = price >= 1000 && price <= 5000;
+                            break;
+                        case 'high':
+                            priceMatch = price > 5000;
+                            break;
+                    }
+                    
+                    if (categoryMatch && priceMatch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            categoryFilter.addEventListener('change', applyFilters);
+            priceFilter.addEventListener('change', applyFilters);
+            
+            resetFiltersBtn.addEventListener('click', function() {
+                categoryFilter.value = 'all';
+                priceFilter.value = 'all';
+                applyFilters();
+            });
+            
+            // Инициализируем фильтрацию при загрузке
+            applyFilters();
+        });
+    </script>
+</body>
+</html>
